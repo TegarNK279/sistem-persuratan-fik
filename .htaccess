@@ -1,0 +1,15 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Lindungi folder internal CodeIgniter
+    RewriteRule ^(app|vendor|writable|tests)(/|$) - [F,L,NC]
+
+    # Lindungi file konfigurasi dan development
+    RewriteRule ^(\.env|composer\.(json|lock)|spark|preload\.php|phpunit\.dist\.xml|README\.md|LICENSE)$ - [F,L,NC]
+
+    # Arahkan website menuju folder public
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

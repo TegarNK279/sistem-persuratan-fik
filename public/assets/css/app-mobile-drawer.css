@@ -1,0 +1,604 @@
+
+/* =========================================================
+   LOGO AMIKOM PADA LAYOUT SETELAH LOGIN
+   ========================================================= */
+
+.app-shell .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.app-shell .brand-logo {
+    display: block;
+    flex: 0 0 44px;
+
+    width: 44px;
+    height: 44px;
+
+    box-sizing: border-box;
+    object-fit: contain;
+
+    padding: 4px;
+
+    background: #ffffff;
+    border: 1px solid rgba(255, 201, 40, 0.75);
+    border-radius: 12px;
+
+    box-shadow: 0 5px 14px rgba(255, 201, 40, 0.12);
+}
+
+.app-shell .brand-copy {
+    min-width: 0;
+}
+
+.app-shell .brand-copy strong,
+.app-shell .brand-copy span {
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   TOMBOL HAMBURGER
+   ========================================================= */
+
+.mobile-menu-toggle {
+    display: none;
+    flex: 0 0 42px;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+
+    border: 1px solid #e6def5;
+    border-radius: 12px;
+
+    background: #ffffff;
+    color: #4b239c;
+
+    cursor: pointer;
+
+    transition:
+        background .15s ease,
+        border-color .15s ease,
+        transform .15s ease;
+}
+
+.mobile-menu-toggle:hover {
+    border-color: #cbb8fa;
+    background: #faf7ff;
+}
+
+.mobile-menu-toggle:focus-visible {
+    outline: 3px solid rgba(91, 43, 204, .2);
+    outline-offset: 2px;
+}
+
+.hamburger-icon {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+
+    width: 19px;
+}
+
+.hamburger-icon span {
+    display: block;
+    width: 19px;
+    height: 2px;
+
+    border-radius: 2px;
+    background: currentColor;
+
+    transition:
+        transform .18s ease,
+        opacity .18s ease;
+}
+
+.mobile-menu-toggle[aria-expanded="true"] .hamburger-icon span:first-child {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-menu-toggle[aria-expanded="true"] .hamburger-icon span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu-toggle[aria-expanded="true"] .hamburger-icon span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* =========================================================
+   BACKDROP DRAWER
+   ========================================================= */
+
+.mobile-drawer-backdrop[hidden] {
+    display: none !important;
+}
+
+.mobile-drawer-backdrop {
+    display: none;
+}
+
+
+/* =========================================================
+   DRAWER MOBILE
+   ========================================================= */
+
+@media (max-width: 760px) {
+
+    html,
+    body {
+        min-height: 100%;
+    }
+
+    body.mobile-drawer-open {
+        overflow: hidden;
+        overscroll-behavior: none;
+    }
+
+    .app-shell {
+        display: block !important;
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-x: clip;
+    }
+
+    /*
+     * Sidebar berubah menjadi panel geser dari sisi kiri.
+     */
+    .app-shell .sidebar {
+        position: fixed !important;
+
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: auto !important;
+
+        z-index: 1001 !important;
+
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+
+        width: min(310px, 86vw) !important;
+        max-width: calc(100vw - 48px) !important;
+
+        height: 100vh !important;
+        height: 100dvh !important;
+        min-height: 0 !important;
+        max-height: 100dvh !important;
+
+        box-sizing: border-box;
+
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain;
+
+        padding-top: max(20px, env(safe-area-inset-top));
+        padding-bottom: max(16px, env(safe-area-inset-bottom));
+
+        transform: translateX(-105%);
+        visibility: hidden;
+
+        transition:
+            transform .24s ease,
+            visibility .24s ease;
+
+        box-shadow: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .app-shell .sidebar.is-open {
+        transform: translateX(0);
+        visibility: visible;
+
+        box-shadow: 16px 0 45px rgba(23, 10, 49, .2);
+    }
+
+    .app-shell .sidebar .brand {
+        display: flex !important;
+        align-items: center;
+        flex: 0 0 auto;
+
+        width: auto !important;
+        min-width: 0;
+        margin: 0 14px;
+    }
+
+    .app-shell .sidebar .brand-logo {
+        width: 44px;
+        height: 44px;
+        flex-basis: 44px;
+    }
+
+    .app-shell .sidebar .sidebar-divider {
+        flex: 0 0 auto;
+        margin: 18px 14px 15px;
+    }
+
+    .app-shell .sidebar .nav-section-label {
+        display: block !important;
+        flex: 0 0 auto;
+
+        width: auto !important;
+        margin: 15px 20px 8px;
+        padding: 0;
+
+        white-space: normal;
+    }
+
+    .app-shell .sidebar .nav-section-label.nav-section-spaced {
+        margin-top: 20px;
+    }
+
+    .app-shell .sidebar .sidebar-nav {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        flex-wrap: nowrap !important;
+
+        width: auto !important;
+        min-width: 0;
+        height: auto !important;
+        max-height: none !important;
+
+        gap: 6px;
+
+        margin: 0;
+        padding: 0 13px;
+
+        overflow: visible !important;
+    }
+
+    .app-shell .sidebar .sidebar-nav .nav-link {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+
+        flex: 0 0 auto !important;
+
+        width: 100% !important;
+        min-width: 0;
+        min-height: 45px !important;
+        height: auto !important;
+
+        box-sizing: border-box;
+        padding: 11px 12px !important;
+        margin: 0 !important;
+
+        gap: 12px;
+
+        border-radius: 11px;
+
+        white-space: normal !important;
+        text-align: left;
+    }
+
+    .app-shell .sidebar .nav-link .nav-icon {
+        flex: 0 0 20px;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 20px;
+        min-width: 20px;
+
+        font-size: 17px;
+    }
+
+    .app-shell .sidebar .nav-link > span:last-child {
+        display: block;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .app-shell .sidebar .sidebar-bottom {
+        display: flex !important;
+        flex-direction: column !important;
+
+        flex: 0 0 auto;
+
+        width: auto !important;
+        margin-top: auto !important;
+        padding: 18px 13px 0;
+
+        gap: 13px;
+    }
+
+    .app-shell .sidebar .sidebar-help {
+        display: flex !important;
+        align-items: flex-start;
+        gap: 10px;
+
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .app-shell .sidebar .logout-link {
+        display: flex !important;
+        align-items: center;
+        gap: 10px;
+
+        width: 100% !important;
+        box-sizing: border-box;
+
+        padding: 12px !important;
+        margin: 0 !important;
+    }
+
+    .app-shell .sidebar .sidebar-footer {
+        display: block !important;
+        width: 100%;
+        box-sizing: border-box;
+        padding-bottom: 8px;
+        line-height: 1.7;
+    }
+
+    /*
+     * Backdrop berada di atas halaman tetapi di bawah drawer.
+     */
+    .mobile-drawer-backdrop {
+        position: fixed;
+        inset: 0;
+
+        z-index: 1000;
+
+        display: block;
+        width: 100%;
+        height: 100%;
+
+        padding: 0;
+        margin: 0;
+
+        border: 0;
+        border-radius: 0;
+
+        background: rgba(20, 11, 40, .58);
+
+        opacity: 1;
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /*
+     * Konten utama memakai seluruh lebar layar.
+     */
+    .app-shell .main-area {
+        display: flex !important;
+        flex-direction: column !important;
+
+        width: 100% !important;
+        min-width: 0 !important;
+
+        min-height: 100vh;
+        min-height: 100dvh;
+
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /*
+     * Topbar mobile tetap terlihat saat halaman digulir.
+     */
+    .app-shell .topbar {
+        position: sticky !important;
+        top: 0;
+        z-index: 30;
+
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+
+        gap: 11px;
+
+        width: 100% !important;
+        min-width: 0;
+        min-height: 70px !important;
+        height: auto !important;
+
+        box-sizing: border-box;
+        padding:
+            max(11px, env(safe-area-inset-top))
+            14px
+            11px !important;
+
+        margin: 0 !important;
+
+        background: #ffffff;
+        border-bottom: 1px solid #ece6f5;
+
+        box-shadow: 0 3px 12px rgba(35, 19, 71, .035);
+    }
+
+    .mobile-menu-toggle {
+        display: inline-flex !important;
+        order: 0;
+    }
+
+    .app-shell .topbar-context {
+        display: flex !important;
+        flex: 1 1 auto !important;
+        flex-direction: column;
+        justify-content: center;
+
+        min-width: 0;
+        width: auto !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden;
+    }
+
+    .app-shell .topbar-label {
+        display: block;
+        max-width: 100%;
+
+        font-size: 10px !important;
+        line-height: 1.5;
+
+        overflow-wrap: anywhere;
+    }
+
+    .app-shell .topbar-subtitle {
+        display: block !important;
+
+        margin-top: 3px;
+        font-size: 10px !important;
+        line-height: 1.4;
+
+        overflow-wrap: anywhere;
+    }
+
+    .app-shell .topbar-user {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        align-items: center !important;
+
+        gap: 7px;
+
+        width: auto !important;
+        min-width: 0;
+
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .app-shell .user-avatar {
+        flex: 0 0 34px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px;
+        min-height: 34px;
+
+        font-size: 12px;
+    }
+
+    .app-shell .user-meta {
+        display: flex !important;
+        flex-direction: column;
+
+        min-width: 0;
+        max-width: 85px;
+
+        gap: 2px;
+    }
+
+    .app-shell .user-meta strong {
+        display: block;
+
+        max-width: 100%;
+        font-size: 11px !important;
+        line-height: 1.4;
+
+        overflow-wrap: anywhere;
+    }
+
+    .app-shell .user-meta span {
+        display: block;
+        font-size: 9px !important;
+        line-height: 1.3;
+    }
+
+    .app-shell .user-role-indicator {
+        display: none !important;
+    }
+
+    .app-shell .page-content {
+        width: 100% !important;
+        min-width: 0 !important;
+
+        box-sizing: border-box;
+
+        padding: 20px 15px 26px !important;
+        margin: 0 !important;
+    }
+
+    .app-shell .main-footer {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+
+        gap: 5px;
+
+        padding: 15px !important;
+        margin-top: auto;
+    }
+
+    /*
+     * Drawer terbuka: kunci halaman di belakang drawer.
+     */
+    body.mobile-drawer-open .main-area {
+        pointer-events: none;
+    }
+
+    body.mobile-drawer-open .sidebar,
+    body.mobile-drawer-open .mobile-drawer-backdrop {
+        pointer-events: auto;
+    }
+}
+
+
+/* =========================================================
+   PONSEL SEMPIT
+   ========================================================= */
+
+@media (max-width: 390px) {
+
+    .app-shell .topbar {
+        gap: 8px;
+        padding-right: 10px !important;
+        padding-left: 10px !important;
+    }
+
+    .mobile-menu-toggle {
+        flex-basis: 38px;
+        width: 38px;
+        height: 38px;
+    }
+
+    .app-shell .topbar-subtitle {
+        display: none !important;
+    }
+
+    .app-shell .user-meta {
+        max-width: 74px;
+    }
+
+    .app-shell .page-content {
+        padding-right: 12px !important;
+        padding-left: 12px !important;
+    }
+}
+
+
+/* =========================================================
+   AKSESIBILITAS
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .app-shell .sidebar,
+    .mobile-menu-toggle,
+    .hamburger-icon span {
+        transition: none !important;
+    }
+}

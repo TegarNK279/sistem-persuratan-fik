@@ -1,0 +1,146 @@
+
+/*
+ * BACKGROUND AUTENTIKASI
+ * Berlaku untuk halaman login dan registrasi.
+ * File gambar:
+ * public/assets/images/login-background-gedung-amikom.jpg
+ */
+
+/* Foto gedung di seluruh area halaman, termasuk di belakang kartu. */
+.auth-page {
+    background-color: #29145c;
+    background-image:
+        linear-gradient(
+            135deg,
+            rgba(35, 15, 77, 0.35) 0%,
+            rgba(51, 24, 98, 0.18) 50%,
+            rgba(28, 12, 59, 0.38) 100%
+        ),
+        url("../images/login-background-gedung-amikom.jpg");
+
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+/* Kartu utama tetap rapi di tengah halaman. */
+.auth-page .auth-page-shell {
+    position: relative;
+    z-index: 1;
+}
+
+/* Foto gedung juga menjadi latar panel identitas sebelah kiri. */
+.auth-page .auth-brand-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background-color: #29145c;
+    background-image:
+        linear-gradient(
+            155deg,
+            rgba(43, 23, 91, 0.77) 0%,
+            rgba(41, 20, 92, 0.59) 48%,
+            rgba(31, 13, 63, 0.82) 100%
+        ),
+        url("../images/login-background-gedung-amikom.jpg");
+
+    background-position: 63% center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+/* Nonaktifkan ilustrasi gedung CSS lama pada kedua halaman. */
+.auth-page .campus-art {
+    display: none !important;
+}
+
+/* Pertahankan logo, judul, dan footer di atas foto. */
+.auth-page .auth-brand,
+.auth-page .auth-brand-content,
+.auth-page .auth-brand-footer {
+    position: relative;
+    z-index: 2;
+}
+
+.auth-page .auth-brand-content {
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+/* Beri ruang di luar kartu agar foto latar terlihat. */
+@media (min-width: 761px) {
+    .auth-page {
+        padding: 24px;
+    }
+
+    .auth-page .auth-page-shell {
+        width: 100%;
+        max-width: 1240px;
+        margin-inline: auto;
+    }
+}
+
+/* Penyesuaian tablet dan ponsel. */
+@media (max-width: 760px) {
+    .auth-page {
+        background-attachment: scroll;
+        background-position: center center;
+    }
+
+    .auth-page .auth-brand-panel {
+        justify-content: flex-start;
+        min-height: 0;
+        background-position: 60% center;
+    }
+
+    .auth-page .auth-brand-content {
+        margin-top: 33px;
+        margin-bottom: 0;
+    }
+
+    .auth-page .auth-brand-footer {
+        margin-top: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-page .auth-brand-panel {
+        background-position: 58% center;
+    }
+
+    .auth-page .auth-brand-content {
+        margin-top: 28px;
+    }
+}
+
+
+/* Logo Universitas AMIKOM Purwokerto pada header autentikasi */
+.auth-page .auth-brand-logo {
+    display: block;
+    flex: 0 0 52px;
+
+    width: 52px;
+    height: 52px;
+
+    box-sizing: border-box;
+    object-fit: contain;
+
+    padding: 4px;
+
+    background: #FFFFFF;
+    border: 1px solid rgba(255, 201, 40, 0.7);
+    border-radius: 12px;
+
+    box-shadow: 0 6px 15px rgba(255, 201, 40, 0.15);
+}
+
+/* Ukuran logo untuk header ringkas jika ditampilkan pada layar kecil */
+.auth-page .auth-mobile-brand .auth-brand-logo {
+    flex-basis: 42px;
+    width: 42px;
+    height: 42px;
+    padding: 3px;
+    border-radius: 10px;
+}
